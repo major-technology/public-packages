@@ -32,6 +32,7 @@ export * from "./google-analytics";
 export * from "./api-linear";
 export * from "./api-clerk";
 export * from "./api-nooks";
+export * from "./api-airtable";
 export * from "./api-customerio";
 export * from "./api-stripe";
 export * from "./api-fireflies";
@@ -82,6 +83,7 @@ import type { ApiGoogleAnalyticsPayload } from "./google-analytics";
 import type { ApiLinearPayload } from "./api-linear";
 import type { ApiClerkPayload } from "./api-clerk";
 import type { ApiNooksPayload } from "./api-nooks";
+import type { ApiAirtablePayload } from "./api-airtable";
 import type { ApiCustomerIOPayload } from "./api-customerio";
 import type { ApiStripePayload } from "./api-stripe";
 import type { ApiFirefliesPayload } from "./api-fireflies";
@@ -130,6 +132,7 @@ export type ResourceInvokePayload =
   | ApiLinearPayload
   | ApiClerkPayload
   | ApiNooksPayload
+  | ApiAirtablePayload
   | ApiCustomerIOPayload
   | ApiStripePayload
   | ApiFirefliesPayload

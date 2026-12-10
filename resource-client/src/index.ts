@@ -63,6 +63,7 @@ export { GraphQLResourceClient } from "./clients/api-graphql";
 export { GongResourceClient } from "./clients/gong";
 export { ClerkResourceClient } from "./clients/clerk";
 export { NooksResourceClient } from "./clients/nooks";
+export { AirtableResourceClient } from "./clients/airtable";
 export { CustomerIOResourceClient } from "./clients/customerio";
 export { StripeResourceClient } from "./clients/stripe";
 export { FirefliesResourceClient } from "./clients/fireflies";
@@ -108,6 +109,7 @@ export type {
   GongInvokeResponse,
   ClerkInvokeResponse,
   NooksInvokeResponse,
+  AirtableInvokeResponse,
   CustomerIOInvokeResponse,
   StripeRawInvokeResponse,
   FirefliesRawInvokeResponse,

@@ -189,6 +189,11 @@ export type ClerkInvokeResponse = BaseInvokeSuccess<ApiResult> | InvokeFailure;
 export type NooksInvokeResponse = BaseInvokeSuccess<ApiResult> | InvokeFailure;
 
 /**
+ * Response from Airtable API resource invocation
+ */
+export type AirtableInvokeResponse = BaseInvokeSuccess<ApiResult> | InvokeFailure;
+
+/**
  * Response from Customer.io API resource invocation
  */
 export type CustomerIOInvokeResponse = BaseInvokeSuccess<ApiResult> | InvokeFailure;

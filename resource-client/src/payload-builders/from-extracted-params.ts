@@ -39,6 +39,7 @@ import { buildLinkedInInvokePayload } from "./linkedin";
 import { buildGongInvokePayload } from "./gong";
 import { buildClerkInvokePayload } from "./clerk";
 import { buildNooksInvokePayload } from "./nooks";
+import { buildAirtableInvokePayload } from "./airtable";
 import { buildCustomerIOInvokePayload } from "./customerio";
 import { buildStripeInvokePayload } from "./stripe";
 import { buildFirefliesQueryPayload, buildFirefliesMutatePayload } from "./fireflies";
@@ -434,6 +435,16 @@ export function buildPayloadFromExtractedParams(
       const path = findParam(extractedParams, "Path") as string;
       const options = findParam(extractedParams, "Options") as Record<string, unknown> | undefined;
       return buildNooksInvokePayload(method, path, options);
+    }
+
+    // =========================================================================
+    // Airtable
+    // =========================================================================
+    case "airtable": {
+      const method = findParam(extractedParams, "Method") as "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+      const path = findParam(extractedParams, "Path") as string;
+      const options = findParam(extractedParams, "Options") as Record<string, unknown> | undefined;
+      return buildAirtableInvokePayload(method, path, options);
     }
 
     // =========================================================================

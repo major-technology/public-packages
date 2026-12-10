@@ -42,6 +42,7 @@ export const CLIENT_REGISTRY = {
   gong: "GongResourceClient",
   clerk: "ClerkResourceClient",
   nooks: "NooksResourceClient",
+  airtable: "AirtableResourceClient",
   customerio: "CustomerIOResourceClient",
   stripe: "StripeResourceClient",
   fireflies: "FirefliesResourceClient",

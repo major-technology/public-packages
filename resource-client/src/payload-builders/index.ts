@@ -80,6 +80,9 @@ export { buildClerkInvokePayload } from "./clerk";
 // Nooks
 export { buildNooksInvokePayload } from "./nooks";
 
+// Airtable
+export { buildAirtableInvokePayload } from "./airtable";
+
 // Customer.io
 export { buildCustomerIOInvokePayload } from "./customerio";
 
