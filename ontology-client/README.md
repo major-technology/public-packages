@@ -1,0 +1,22 @@
+# @major-tech/ontology-client
+
+Read a Major ontology from a deployed Major app or sandbox preview.
+
+```ts
+import { plantOntologyClient } from "./clients";
+
+const { definition, rowCounts } = await plantOntologyClient.describe();
+const { rows } = await plantOntologyClient.sqlQuery({
+  statement: "SELECT job_id, due_date FROM job WHERE part_id = $1 ORDER BY due_date LIMIT 50",
+  params: [partId],
+});
+```
+
+- `describe()` returns the published `ontology.jsonc` (objects, properties, links and their descriptions) and each
+  object's row count. Each object is a table and each property a column, plus `_synced_at` and `_updated_at`.
+- `sqlQuery({ statement, params? })` runs one read-only SQL statement on the ontology's database. Put a LIMIT in
+  the SQL: a result too large is refused, and so is a statement that writes.
+- Generate a client per ontology: `npx @major-tech/ontology-client add <ontology_id> <name> --framework nextjs`.
+  Deploy grants the app permission to read the ontologies its generated clients name. The app reads as its
+  deployer: the deployer must be able to view the ontology.
+- For a Vite app with a Hono backend, run the generator in the backend package with `--framework hono`. The backend must install Hono’s `contextStorage()` middleware to forward the viewer JWT.
