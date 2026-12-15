@@ -1,6 +1,6 @@
 # @major-tech/ontology-client
 
-Read a Major ontology from a deployed Major app or sandbox preview.
+Read a Major ontology from a deployed Major app or sandbox preview, and run its actions from a preview.
 
 ```ts
 import { plantOntologyClient } from "./clients";
@@ -16,6 +16,9 @@ const { rows } = await plantOntologyClient.sqlQuery({
   object's row count. Each object is a table and each property a column, plus `_synced_at` and `_updated_at`.
 - `sqlQuery({ statement, params? })` runs one read-only SQL statement on the ontology's database. Put a LIMIT in
   the SQL: a result too large is refused, and so is a statement that writes.
+- `runAction({ actionName, params })` runs one of the ontology's published actions (the definition's `actions`) as
+  the person previewing, in the environment they have chosen, and returns the action route's `status` and `body`.
+  A deployed app can't run actions yet.
 - Generate a client per ontology: `npx @major-tech/ontology-client add <ontology_id> <name> --framework nextjs`.
   Deploy grants the app permission to read the ontologies its generated clients name. The app reads as its
   deployer: the deployer must be able to view the ontology.

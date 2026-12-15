@@ -3,11 +3,14 @@ export type {
   OntologyClientConfig,
   DescribeOntologyRequest,
   DescribeOntologyResponse,
+  OntologyAction,
   OntologyDefinition,
   OntologyObject,
   OntologyProperty,
   SqlQueryRequest,
   SqlQueryResponse,
+  RunActionRequest,
+  RunActionResponse,
 } from "./types";
 export {
   OntologyClientError,
