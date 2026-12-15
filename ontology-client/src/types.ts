@@ -46,6 +46,8 @@ export type OntologyProperty =
 
 /** An object of an ontology: one table, keyed by `key`. */
 export interface OntologyObject {
+  /** The display name ("BOM Components"); SQL uses the object's own name. */
+  label?: string;
   description?: string;
   key: string;
   unique: string[][];
