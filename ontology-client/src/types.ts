@@ -24,7 +24,8 @@ export interface OntologyClientConfig {
   fetch?: typeof fetch;
   /**
    * Bound ontology id for a generated per-ontology singleton. Used as the
-   * default for `describe` and `sqlQuery` when the call omits `ontologyId`.
+   * default for `describe` and `sqlQuery` when the call omits `ontologyId`, and
+   * the only ontology `runAction` acts on.
    */
   ontologyId?: string;
 }
@@ -54,11 +55,23 @@ export interface OntologyObject {
   properties: Record<string, OntologyProperty>;
 }
 
+/**
+ * An action: a route on the ontology's app that changes the source system, then the objects it
+ * `modifies`. Each param is typed like a property; a `link` param takes the linked object's key.
+ */
+export interface OntologyAction {
+  description?: string;
+  route: string;
+  params: Record<string, OntologyProperty>;
+  modifies: string[];
+}
+
 /** The published `ontology.jsonc`. Mirrors the Major API's `OntologyDefinitionSchema`. */
 export interface OntologyDefinition {
   description?: string;
   objects: Record<string, OntologyObject>;
   syncs: Record<string, unknown>;
+  actions: Record<string, OntologyAction>;
 }
 
 /**
@@ -90,4 +103,18 @@ export interface SqlQueryRequest {
 /** Successful response from `OntologyClient.sqlQuery`: each row as an object of column to value. */
 export interface SqlQueryResponse<Row = Record<string, unknown>> {
   rows: Row[];
+}
+
+/** Request input for `OntologyClient.runAction`: a published action and its params by name. */
+export interface RunActionRequest {
+  /** A key of the definition's `actions`. */
+  actionName: string;
+  /** The action's params, typed as its definition declares. */
+  params?: Record<string, unknown>;
+}
+
+/** What the action's route answered: its HTTP status and body. A non-2xx status is the action refusing. */
+export interface RunActionResponse<Body = unknown> {
+  status: number;
+  body: Body;
 }

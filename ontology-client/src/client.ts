@@ -4,6 +4,8 @@ import type {
   DescribeOntologyResponse,
   SqlQueryRequest,
   SqlQueryResponse,
+  RunActionRequest,
+  RunActionResponse,
 } from "./types";
 import {
   OntologyClientError,
@@ -14,8 +16,9 @@ import {
 } from "./errors";
 
 /**
- * Client for reading a Major ontology from a deployed app or sandbox preview: its published
- * definition, and read-only SQL on its database. The app reads as its deployer can.
+ * Client for a Major ontology from a deployed app or sandbox preview: its published definition,
+ * read-only SQL on its database (as the app's deployer can read), and, from a preview, running its
+ * actions as the person previewing.
  *
  * Prefer the `createOntologyClient()` factory — it reads platform-managed env
  * vars and (when imported from `@major-tech/ontology-client/next`) wires up
@@ -72,6 +75,26 @@ export class OntologyClient {
       params: request.params,
       timeoutMs: request.timeoutMs,
     });
+  }
+
+  /**
+   * Run one of the ontology's published actions as the person using the app: it changes the source
+   * system, then the ontology's rows. From a sandbox preview it acts in the environment the person
+   * previewing has chosen. Only a client bound to its ontology (a generated one) runs actions.
+   */
+  async runAction<Body = unknown>(request: RunActionRequest): Promise<RunActionResponse<Body>> {
+    const ontologyId = this.ontologyId;
+    if (!ontologyId) {
+      throw new OntologyValidationError(
+        "OntologyClient.runAction: the client must be bound to an ontology (generate one with `add`).",
+      );
+    }
+
+    return this.request<RunActionResponse<Body>>(
+      "POST",
+      `/ontologies/${encodeURIComponent(ontologyId)}/actions/${encodeURIComponent(request.actionName)}`,
+      { params: request.params ?? {} },
+    );
   }
 
   private resolveOntologyId(ontologyId: string | undefined, method: string): string {
