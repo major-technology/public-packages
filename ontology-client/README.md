@@ -18,8 +18,9 @@ const { rows } = await plantOntologyClient.sqlQuery({
 - `sqlQuery({ statement, params? })` runs one read-only SQL statement on the ontology's database. Put a LIMIT in
   the SQL: a result too large is refused, and so is a statement that writes.
 - `runAction({ actionName, params })` runs one of the ontology's published actions (the definition's `actions`) as
-  the person previewing, in the environment they have chosen, and returns the action route's `status` and `body`.
-  A deployed app can't run actions yet.
+  the person using the app (from a preview, in the environment they have chosen) and returns the action route's
+  `status` and `body`. It needs a client bound to its ontology, such as a generated one. A deployed app runs
+  actions when its deployer can act on the ontology.
 - Generate a client per ontology: `npx @major-tech/ontology-client add <ontology_id> <name> --framework nextjs`.
   Deploy grants the app permission to read the ontologies its generated clients name. The app reads as its
   deployer: the deployer must be able to view the ontology.

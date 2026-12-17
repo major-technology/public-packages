@@ -80,10 +80,15 @@ export class OntologyClient {
   /**
    * Run one of the ontology's published actions as the person using the app: it changes the source
    * system, then the ontology's rows. From a sandbox preview it acts in the environment the person
-   * previewing has chosen. A deployed app can't run actions yet.
+   * previewing has chosen. Only a client bound to its ontology (a generated one) runs actions.
    */
   async runAction<Body = unknown>(request: RunActionRequest): Promise<RunActionResponse<Body>> {
-    const ontologyId = this.resolveOntologyId(request.ontologyId, "runAction");
+    const ontologyId = this.ontologyId;
+    if (!ontologyId) {
+      throw new OntologyValidationError(
+        "OntologyClient.runAction: the client must be bound to an ontology (generate one with `add`).",
+      );
+    }
 
     return this.request<RunActionResponse<Body>>(
       "POST",

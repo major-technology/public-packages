@@ -24,7 +24,8 @@ export interface OntologyClientConfig {
   fetch?: typeof fetch;
   /**
    * Bound ontology id for a generated per-ontology singleton. Used as the
-   * default for `describe` and `sqlQuery` when the call omits `ontologyId`.
+   * default for `describe` and `sqlQuery` when the call omits `ontologyId`, and
+   * the only ontology `runAction` acts on.
    */
   ontologyId?: string;
 }
@@ -106,8 +107,6 @@ export interface SqlQueryResponse<Row = Record<string, unknown>> {
 
 /** Request input for `OntologyClient.runAction`: a published action and its params by name. */
 export interface RunActionRequest {
-  /** Id of the ontology. Optional when the client was constructed with a bound `ontologyId`. */
-  ontologyId?: string;
   /** A key of the definition's `actions`. */
   actionName: string;
   /** The action's params, typed as its definition declares. */
