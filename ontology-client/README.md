@@ -13,7 +13,8 @@ const { rows } = await plantOntologyClient.sqlQuery({
 ```
 
 - `describe()` returns the published `ontology.jsonc` (objects, properties, links and their descriptions) and each
-  object's row count. Each object is a table and each property a column, plus `_synced_at` and `_updated_at`.
+  object's row count. Each object is a table and each property a column, plus `_synced_at` and `_updated_at`. An
+  object's optional `label` is its display name ("BOM Components"); SQL uses the object's own name (`bom_components`).
 - `sqlQuery({ statement, params? })` runs one read-only SQL statement on the ontology's database. Put a LIMIT in
   the SQL: a result too large is refused, and so is a statement that writes.
 - `runAction({ actionName, params })` runs one of the ontology's published actions (the definition's `actions`) as
