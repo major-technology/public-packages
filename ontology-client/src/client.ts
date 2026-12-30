@@ -6,6 +6,7 @@ import type {
   SqlQueryResponse,
   RunActionRequest,
   RunActionResponse,
+  RunQueryRequest,
 } from "./types";
 import {
   OntologyClientError,
@@ -17,8 +18,8 @@ import {
 
 /**
  * Client for a Major ontology from a deployed app or sandbox preview: its published definition,
- * read-only SQL on its database (as the app's deployer can read), and, from a preview, running its
- * actions as the person previewing.
+ * read-only SQL on its database (as the app's deployer can read), running its stored queries by name,
+ * and, from a preview, running its actions as the person previewing.
  *
  * Prefer the `createOntologyClient()` factory — it reads platform-managed env
  * vars and (when imported from `@major-tech/ontology-client/next`) wires up
@@ -93,6 +94,26 @@ export class OntologyClient {
     return this.request<RunActionResponse<Body>>(
       "POST",
       `/ontologies/${encodeURIComponent(ontologyId)}/actions/${encodeURIComponent(request.actionName)}`,
+      { params: request.params ?? {} },
+    );
+  }
+
+  /**
+   * Run one of the ontology's published stored queries (named, read-only SQL in the definition's
+   * `queries`) by name, with its params by name. Only a client bound to its ontology (a generated
+   * one) runs stored queries.
+   */
+  async runQuery<Row = Record<string, unknown>>(request: RunQueryRequest): Promise<SqlQueryResponse<Row>> {
+    const ontologyId = this.ontologyId;
+    if (!ontologyId) {
+      throw new OntologyValidationError(
+        "OntologyClient.runQuery: the client must be bound to an ontology (generate one with `add`).",
+      );
+    }
+
+    return this.request<SqlQueryResponse<Row>>(
+      "POST",
+      `/ontologies/${encodeURIComponent(ontologyId)}/queries/${encodeURIComponent(request.queryName)}`,
       { params: request.params ?? {} },
     );
   }

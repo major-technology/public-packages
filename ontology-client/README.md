@@ -1,6 +1,6 @@
 # @major-tech/ontology-client
 
-Read a Major ontology from a deployed Major app or sandbox preview, and run its actions from a preview.
+Read a Major ontology from a deployed Major app or sandbox preview, run its stored queries, and run its actions from a preview.
 
 ```ts
 import { plantOntologyClient } from "./clients";
@@ -17,6 +17,9 @@ const { rows } = await plantOntologyClient.sqlQuery({
   object's optional `label` is its display name ("BOM Components"); SQL uses the object's own name (`bom_components`).
 - `sqlQuery({ statement, params? })` runs one read-only SQL statement on the ontology's database. Put a LIMIT in
   the SQL: a result too large is refused, and so is a statement that writes.
+- `runQuery({ queryName, params })` runs one of the ontology's published stored queries (the definition's
+  `queries`: named, read-only SQL) with its params by name, and answers like `sqlQuery`. It needs a client bound
+  to its ontology, such as a generated one.
 - `runAction({ actionName, params })` runs one of the ontology's published actions (the definition's `actions`) as
   the person using the app (from a preview, in the environment they have chosen) and returns the action route's
   `status` and `body`. It needs a client bound to its ontology, such as a generated one. A deployed app runs

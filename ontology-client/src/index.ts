@@ -11,6 +11,7 @@ export type {
   SqlQueryResponse,
   RunActionRequest,
   RunActionResponse,
+  RunQueryRequest,
 } from "./types";
 export {
   OntologyClientError,
