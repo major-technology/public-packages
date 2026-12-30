@@ -25,7 +25,7 @@ export interface OntologyClientConfig {
   /**
    * Bound ontology id for a generated per-ontology singleton. Used as the
    * default for `describe` and `sqlQuery` when the call omits `ontologyId`, and
-   * the only ontology `runAction` acts on.
+   * the only ontology `runAction` and `runQuery` act on.
    */
   ontologyId?: string;
 }
@@ -103,6 +103,17 @@ export interface SqlQueryRequest {
 /** Successful response from `OntologyClient.sqlQuery`: each row as an object of column to value. */
 export interface SqlQueryResponse<Row = Record<string, unknown>> {
   rows: Row[];
+}
+
+/**
+ * Request input for `OntologyClient.runQuery`: a published stored query and its params by name.
+ * It answers like `sqlQuery` (`SqlQueryResponse`).
+ */
+export interface RunQueryRequest {
+  /** A key of the definition's `queries`. */
+  queryName: string;
+  /** The query's params, typed as its definition declares. */
+  params?: Record<string, unknown>;
 }
 
 /** Request input for `OntologyClient.runAction`: a published action and its params by name. */
